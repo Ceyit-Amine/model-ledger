@@ -1,0 +1,140 @@
+# Lab 20 execution
+
+UTC 2026-12-30T16:38:03.323282+00:00
+
+## Build
+
+~~~text
+$ docker build --progress=plain -t ep25-check-20:local .
+Build finished. See image ID below.
+Exit 0
+~~~
+
+## Image
+
+~~~text
+$ docker image inspect ep25-check-20:local --format {{.Id}}
+sha256:3169bf108da11dfef1ab6bce932fdfc9a450d691635fc02299d5cb6c96a2f702
+Exit 0
+~~~
+
+## Packages
+
+~~~text
+$ docker run --rm --network none --memory 1g --cpus 2 ep25-check-20:local python -m pip freeze
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+alembic==1.20.1
+annotated-doc==0.0.7
+annotated-types==0.9.0
+anyio==4.17.0
+attrs==26.1.0
+blinker==1.9.0
+cachetools==8.0.5
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+contourpy==1.4.0
+cryptography==51.0.1
+cycler==0.12.1
+databricks-sdk==0.180.0
+docker==7.2.0
+fastapi==0.170.7
+Flask==3.1.3
+flask-cors==6.1.0
+fonttools==4.69.1
+frozenlist==1.8.0
+gitdb==4.0.12
+GitPython==3.2.1
+google-auth==2.63.7
+graphene==3.4.3
+graphql-core==3.2.15
+graphql-relay==3.2.0
+gunicorn==27.0.1
+h11==0.16.0
+huey==3.6.0
+idna==3.22
+itsdangerous==2.2.0
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+Mako==1.4.3
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mlflow==3.19.0
+mlflow-skinny==3.19.0
+mlflow-tracing==3.19.0
+multidict==7.3.0
+narwhals==2.31.0
+numpy==2.6.0
+opentelemetry-api==1.46.2
+opentelemetry-proto==1.46.2
+opentelemetry-sdk==1.46.2
+opentelemetry-semantic-conventions==0.67b2
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+prettytable==3.19.0
+propcache==0.5.4
+protobuf==7.37.1
+pyarrow==26.0.1
+pyasn1==0.6.5
+pyasn1_modules==0.4.2
+pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyparsing==3.3.4
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.5
+python-multipart==0.0.37
+PyYAML==6.0.5
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+six==1.17.0
+skops==0.16.0
+smmap==5.0.3
+SQLAlchemy==2.1.10
+sqlparse==0.6.1
+starlette==1.11.2
+threadpoolctl==3.8.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.1
+uvicorn==0.58.0
+wcwidth==0.9.6
+Werkzeug==3.1.9
+yarl==1.25.1
+Exit 0
+~~~
+
+## Demo
+
+~~~text
+$ docker run --rm --network none --memory 1g --cpus 2 ep25-check-20:local
+2026/12/30 16:38:08 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/30 16:38:08 INFO mlflow.store.db.utils: Updating database tables
+2026/12/30 16:38:10 INFO mlflow.tracking.fluent: Experiment with name 'local-demand' does not exist. Creating a new experiment.
+run, validation fingerprint, MAE ('d46572c641634ee1a160deebe3d1275c', 'a647ac28565123a7d616fde57e528d83852844add712648d659adf0bf6e5ec91', 85.07632654897454)
+run, validation fingerprint, MAE ('fe25b6f95e224b4faa27b0479329e6fc', 'a647ac28565123a7d616fde57e528d83852844add712648d659adf0bf6e5ec91', 0.5429490186709234)
+Exit 0
+~~~
+
+## Acceptance
+
+~~~text
+$ docker run --rm --network none --memory 1g --cpus 2 ep25-check-20:local python -m unittest -v
+test_tracking (test_demo.Acceptance.test_tracking) ... 2026/12/30 16:38:15 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/30 16:38:15 INFO mlflow.store.db.utils: Updating database tables
+2026/12/30 16:38:17 INFO mlflow.tracking.fluent: Experiment with name 'local-demand' does not exist. Creating a new experiment.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.130s
+
+OK
+Exit 0
+~~~
